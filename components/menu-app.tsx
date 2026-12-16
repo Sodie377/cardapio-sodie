@@ -1,9 +1,7 @@
 'use client'
 
-'use client'
-
 import { useState, useEffect, useRef } from 'react'
-import { ArrowLeft, X } from 'lucide-react'
+import { ArrowLeft, X, Gift } from 'lucide-react'
 
 // ==========================================
 // DADOS DA GALERIA DE BOLOS (COMPLETO)
@@ -222,7 +220,7 @@ const docesList = [
   { id: 'b2', name: 'Bombom de Brigadeiro', image: 'https://cdn.sodiedoces.com.br/wp-content/uploads/2022/10/28111445/bombom_de_Brigadeiro_615x500px.png', category: 'Bombom', description: ' Bombom de chocolate ao leite recheado com brigadeiro.', ingredients: ['Brigadeiro', 'Chocolate ao Leite'] },
   { id: 'b3', name: 'Bombom de Maracujá', image: 'https://cdn.sodiedoces.com.br/wp-content/uploads/2022/10/28111430/bombom_de_maracuja_246x200px.png', category: 'Bombom', description: ' Bombom de chocolate ao leite recheado com brigadeiro de maracujá.', ingredients: ['Maracujá', 'Chocolate ao Leite'] },
   { id: 'b4', name: 'Bombom de Café', image: 'https://cdn.sodiedoces.com.br/wp-content/uploads/2021/11/28140144/bombom_de_cafe_246x200px.png', category: 'Bombom', description: ' Bombom de chocolate ao leite recheado com brigadeiro de café e decorado com amêndoa.', ingredients: ['Chocolate ao Leite'] },
-  { id: 'b5', name: 'Bombom de Limão', image: 'https://cdn.sodiedoces.com.br/wp-content/uploads/2022/10/28111429/bombom_de_limao_246x200px.png', category: 'Bombom', description: 'Bombom de chocolate ao leite recheado com brigadeiro de limão.', ingredients: ['Limão', 'Chocolate ao Leite'] },
+  { id: 'b5', name: 'Bombom de Limão', image: 'https://cdn.sodiedoces.com.br/wp-content/uploads/2022/10/28111429/bombom_de_limao_246x200px.png', category: 'Bombom', description: ' Bombom de chocolate ao leite recheado com brigadeiro de limão.', ingredients: ['Limão', 'Chocolate ao Leite'] },
   { id: 'b6', name: 'Bombom de Coco', image: 'https://cdn.sodiedoces.com.br/wp-content/uploads/2022/10/28111433/bombom_de_coco_246x200px.png', category: 'Bombom', description: ' Bombom de chocolate ao leite recheado com beijinho.', ingredients: ['Coco', 'Chocolate ao Leite'] },
 
   // ZERO AÇÚCAR
@@ -322,6 +320,9 @@ const bebidasList = [
 // ==========================================
 // CONFIGURAÇÃO GERAL
 // ==========================================
+// Coloque '/natal.pdf' ou '/natal.png' (arquivo dentro da pasta public/)
+const natalMenuFile = '/natal.pdf'
+
 const categories = [
   { id: 'bolos', label: 'Bolos', image: '/icone-bolos.png', color: 'bg-[#fff1dc]' },
   { id: 'doces', label: 'Doces', image: '/icone-doces.png', color: 'bg-[#fbe7e6]' },
@@ -329,7 +330,7 @@ const categories = [
   { id: 'bebidas', label: 'Bebidas', image: '/icone-bebidas.png', color: 'bg-[#e9f0e8]' },
 ] as const
 
-type CategoryId = 'bolos' | 'doces' | 'salgados' | 'bebidas'
+type CategoryId = 'bolos' | 'doces' | 'salgados' | 'bebidas' | 'natal'
 
 // ==========================================
 // COMPONENTES DE TELA
@@ -365,6 +366,20 @@ function Home({ onChoose }: { onChoose: (category: CategoryId) => void }) {
               <span className="text-[1.05rem] font-bold tracking-[-0.02em]">{label}</span>
             </button>
           ))}
+
+          <button
+            type="button"
+            onClick={() => onChoose('natal')}
+            className="group col-span-2 flex items-center justify-center gap-4 rounded-2xl bg-[#8c1d18] p-5 text-white shadow-[0_8px_25px_-12px_rgba(140,29,24,0.55)] ring-1 ring-[#b8322b] transition hover:-translate-y-1 hover:bg-[#751612] active:scale-95"
+          >
+            <span className="flex size-12 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:scale-110">
+              <Gift size={26} aria-hidden="true" />
+            </span>
+            <div className="text-left">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#f7d7a8]">Especial de Fim de Ano</span>
+              <span className="text-[1.15rem] font-bold tracking-[-0.02em]">Sobremesas de Natal</span>
+            </div>
+          </button>
         </div>
       </div>
       <p className="mt-12 text-center text-xs font-medium text-[#9c7d68]">Uma pausa gostosa começa aqui</p>
@@ -372,9 +387,6 @@ function Home({ onChoose }: { onChoose: (category: CategoryId) => void }) {
   )
 }
 
-// ==========================================
-// TELA UNIFICADA DE GALERIA (COM FILTRO DUPLO)
-// ==========================================
 // ==========================================
 // TELA UNIFICADA DE GALERIA (COM FILTRO DUPLO)
 // ==========================================
@@ -504,8 +516,43 @@ function GalleryViewer({
 }
 
 // ==========================================
-// APP PRINCIPAL (CONTROLE DE ROTAS)
+// VISUALIZADOR EM TELA CHEIA (PDF OU PNG)
 // ==========================================
+function FullscreenMenuViewer({
+  fileUrl,
+  onBack,
+}: {
+  fileUrl: string
+  onBack: () => void
+}) {
+  const isPdf = fileUrl.toLowerCase().endsWith('.pdf')
+
+  return (
+    <main className="fixed inset-0 h-dvh w-screen bg-[#f7f1eb] overflow-hidden">
+      <button
+        onClick={onBack}
+        className="fixed left-4 top-4 z-[100] flex size-12 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-[#4a2e1b] shadow-md transition hover:bg-white active:scale-95"
+      >
+        <ArrowLeft size={24} aria-hidden="true" />
+      </button>
+
+      {isPdf ? (
+        <iframe
+          src={`${fileUrl}#toolbar=0&navpanes=0&view=Fit`}
+          title="Sobremesas de Natal"
+          className="h-full w-full border-0"
+        />
+      ) : (
+        <img
+          src={fileUrl}
+          alt="Sobremesas de Natal"
+          className="h-full w-full object-contain"
+        />
+      )}
+    </main>
+  )
+}
+
 // ==========================================
 // TELA DE DESCANSO (VÍDEO ÚNICO DO CANVA)
 // ==========================================
@@ -640,6 +687,8 @@ export default function MenuApp() {
         {category === 'salgados' && <GalleryViewer title="Nossos Salgados" filterList={salgadosCategories} ingredientList={salgadosIngredients} items={salgadosList} onBack={() => setCategory(null)} />}
         
         {category === 'bebidas' && <GalleryViewer title="Nossas Bebidas" filterList={bebidasCategories} ingredientList={bebidasIngredients} items={bebidasList} onBack={() => setCategory(null)} />}
+
+        {category === 'natal' && <FullscreenMenuViewer fileUrl={natalMenuFile} onBack={() => setCategory(null)} />}
       </div>
     </>
   )
