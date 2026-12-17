@@ -320,8 +320,7 @@ const bebidasList = [
 // ==========================================
 // CONFIGURAÇÃO GERAL
 // ==========================================
-// Coloque '/natal.pdf' ou '/natal.png' (arquivo dentro da pasta public/)
-const natalMenuFile = '/natal.pdf'
+const natalMenuFiles = ['/natal1.jpeg', '/natal2.jpeg'] // ou '/natal-1.png', '/natal-2.png'
 
 const categories = [
   { id: 'bolos', label: 'Bolos', image: '/icone-bolos.png', color: 'bg-[#fff1dc]' },
@@ -519,16 +518,14 @@ function GalleryViewer({
 // VISUALIZADOR EM TELA CHEIA (PDF OU PNG)
 // ==========================================
 function FullscreenMenuViewer({
-  fileUrl,
+  fileUrls,
   onBack,
 }: {
-  fileUrl: string
+  fileUrls: string[]
   onBack: () => void
 }) {
-  const isPdf = fileUrl.toLowerCase().endsWith('.pdf')
-
   return (
-    <main className="fixed inset-0 h-dvh w-screen bg-[#f7f1eb] overflow-hidden">
+    <main className="fixed inset-0 h-dvh w-screen bg-[#f7f1eb] overflow-y-auto">
       <button
         onClick={onBack}
         className="fixed left-4 top-4 z-[100] flex size-12 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-[#4a2e1b] shadow-md transition hover:bg-white active:scale-95"
@@ -536,19 +533,26 @@ function FullscreenMenuViewer({
         <ArrowLeft size={24} aria-hidden="true" />
       </button>
 
-      {isPdf ? (
-        <iframe
-          src={`${fileUrl}#toolbar=0&navpanes=0&view=Fit`}
-          title="Sobremesas de Natal"
-          className="h-full w-full border-0"
-        />
-      ) : (
-        <img
-          src={fileUrl}
-          alt="Sobremesas de Natal"
-          className="h-full w-full object-contain"
-        />
-      )}
+      <div className="flex flex-col w-full">
+        {fileUrls.map((fileUrl, index) => {
+          const isPdf = fileUrl.toLowerCase().endsWith('.pdf')
+          return isPdf ? (
+            <iframe
+              key={index}
+              src={`${fileUrl}#toolbar=0&navpanes=0&view=Fit`}
+              title={`Sobremesas de Natal ${index + 1}`}
+              className="h-dvh w-full border-0 shrink-0"
+            />
+          ) : (
+            <img
+              key={index}
+              src={fileUrl}
+              alt={`Sobremesas de Natal ${index + 1}`}
+              className="w-full h-auto object-contain"
+            />
+          )
+        })}
+      </div>
     </main>
   )
 }
