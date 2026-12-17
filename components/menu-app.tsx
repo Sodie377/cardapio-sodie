@@ -320,7 +320,7 @@ const bebidasList = [
 // ==========================================
 // CONFIGURAÇÃO GERAL
 // ==========================================
-const natalMenuFiles = ['/natal1.jpeg', '/natal2.jpeg'] // ou '/natal-1.png', '/natal-2.png'
+const natalMenuFiles = ['/natal1.jpg', '/natal2.jpg'] // ou '/natal-1.png', '/natal-2.png'
 
 const categories = [
   { id: 'bolos', label: 'Bolos', image: '/icone-bolos.png', color: 'bg-[#fff1dc]' },
