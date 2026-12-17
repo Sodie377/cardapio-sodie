@@ -301,8 +301,8 @@ const bebidasList = [
   
   //ACHOCOLATADOS
   { id: 'beb15', name: 'Achocolatado Kit Kat®', price: 'R$13,50', image: '/achocolatado-kitkat.png', category: 'Achocolatados', description: 'Achocolatado com sabor único que remete ao sabor da infância.', ingredients: ['Chocolate'] },
-  { id: 'beb16', name: 'Achocolatado Alpino®', price: 'R$13,50',  image: 'achocolatado-alpino.png', category: 'Achocolatados', description: 'Achocolatado super cremoso com sabor único dos Alpes.', ingredients: ['Chocolate'] },
-  { id: 'beb16b', name: 'Achocolatado Dois Frades®', price: 'R$13,50', image: 'achocolatado-doisfrades.png', category: 'Achocolatados', description: 'Achocolatado cremoso com sabor mais acentuado de cacau.', ingredients: ['Cacau', 'Leite'] },
+  { id: 'beb16', name: 'Achocolatado Alpino®', price: 'R$13,50', image: '/achocolatado-alpino.png', category: 'Achocolatados', description: 'Achocolatado super cremoso com sabor único dos Alpes.', ingredients: ['Chocolate'] },
+  { id: 'beb16b', name: 'Achocolatado Dois Frades®', price: 'R$13,50', image: '/achocolatado-doisfrades.png', category: 'Achocolatados', description: 'Achocolatado cremoso com sabor mais acentuado de cacau.', ingredients: ['Cacau', 'Leite'] },
  
   //MOCACCINO
   { id: 'beb17', name: 'Mocaccino Frades®', price: 'R$15,70', image: '/mocaccino.png', category: 'Mocaccino', description: 'Achocolatado cremoso com sabor mais acentuado de cacau.', ingredients: ['Cacau', 'Café', 'Leite'] },
@@ -692,7 +692,7 @@ export default function MenuApp() {
         
         {category === 'bebidas' && <GalleryViewer title="Nossas Bebidas" filterList={bebidasCategories} ingredientList={bebidasIngredients} items={bebidasList} onBack={() => setCategory(null)} />}
 
-        {category === 'natal' && <FullscreenMenuViewer fileUrl={natalMenuFile} onBack={() => setCategory(null)} />}
+        {category === 'natal' && <FullscreenMenuViewer fileUrls={natalMenuFiles} onBack={() => setCategory(null)} />}
       </div>
     </>
   )
